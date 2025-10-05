@@ -36,18 +36,19 @@ const [text, setText]= useState('')
 <div className="mb-3" style ={{color: props.mode ==='dark'?'white':'black'}}>
     <h1>{props.heading}</h1>
   <textarea className="form-control" value={text} style={{backgroundColor: props.mode==='dark'?'grey':'white', color: props.mode ==='dark'?'white':'black'}} onChange={onChanges} id="Mybox" rows="8"></textarea>
-  <button className="btn bg-primary text-light mx-3 mt-3" onClick={onClicks}>Conver to UpperCase</button>
-  <button className="btn bg-primary text-light mt-3" onClick={LockClicks}>Conver to LowerCase</button>
-  <button className="btn bg-primary text-light mx-3 mt-3" onClick={onClickclear}> Clear Text</button>
+  <button disabled={text.length===0} className="btn bg-primary text-light mx-3 my-3y" onClick={onClicks}>Conver to UpperCase</button> 
+  
+  <button disabled={text.length===0} className="btn bg-primary text-light mt-3 my-3 mx-3" onClick={LockClicks}>Conver to LowerCase</button>
+  <button disabled={text.length===0} className="btn bg-primary text-light mx-3 my-3 mt-3" onClick={onClickclear}> Clear Text</button>
 
   
 </div>
 <div className="Contanier" style ={{color: props.mode==='dark'?'white':'black'}}>
   <h2>Your Text Summary</h2>
-  <p>Words: {text.split(" ").length} <br /> Characters: {text.length}</p>
-  <p>Time to Read: {0.08 * text.split(" ").length}</p>
+  <p>Words: {text.split(" ").filter((element)=>{return element.length!==0}).length} <br /> Characters: {text.length}</p>
+  <p>Time to Read: {0.08 * text.split(" ").filter((element)=>{return element.length!==0}).length}</p>
   <h3>Preview</h3>
-  <p>{text.length>0?text:"Enter your Text above Text Area"}</p>
+  <p>{text.length>0?text:"Nothing to Preview"}</p>
 </div>
 </>
   )

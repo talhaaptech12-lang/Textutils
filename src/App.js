@@ -7,7 +7,7 @@ import React, { useState } from 'react';
 import FormText from './components/FormText';
 import Alert from './components/Alert';
 // import React from "react";
-// import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 // import {
 //   BrowserRouter as Router,
 //   Routes,
@@ -31,7 +31,17 @@ function App() {
     },1500)
 
   }
-  const togglemode = ()=>{
+const removeBodyClasses=()=>{
+  document.body.classList.remove('bg-success')
+  document.body.classList.remove('bg-danger')
+  document.body.classList.remove('bg-warning')
+  document.body.classList.remove('bg-dark')
+  document.body.classList.remove('bg-light')
+}
+  const togglemode = (cls)=>{
+    removeBodyClasses();
+    console.log(cls)
+    document.body.classList.add('bg-' + cls)
     if(Mode === 'light'){
       setMode ('dark')
       document.body.style.backgroundColor = 'lightblue'
@@ -46,27 +56,27 @@ function App() {
   }
   return (
     <>
-    {/* <BrowserRouter> */}
+    <BrowserRouter>
      
 <Navbar title="TextUtils" about="About" mode={Mode}  togglemode={togglemode}/>
 < Alert alert={alert}/>
 {/* <Navbar /> */}
 <div className="container my-3" >
-   {/* <Routes> */}
-          {/* <Route path="/about" element={ <About/>} /> */}
-          {/* <About/> */}
+   <Routes>
+          <Route path="/about" element={ <About mode={Mode}/>} />
+          {/* <About mode={Mode}/> */}
           
           
-          {/* <Route path="/" element={ <FormText showAlert={showAlert} heading="Enter your Text for Analyzing" mode={Mode}/>} /> */}
-           <FormText showAlert={showAlert} heading="Enter your Text for Analyzing" mode={Mode}/>
+          <Route path="/" element={ <FormText showAlert={showAlert} heading="Enter your Text for Analyzing" mode={Mode}/>} />
+           {/* <FormText showAlert={showAlert} heading="Enter your Text for Analyzing" mode={Mode}/> */}
 
 
           
           
         
-{/* </Routes> */}
+</Routes>
 </div>
-{/* </BrowserRouter> */}
+</BrowserRouter>
 
  
     </>
